@@ -1,6 +1,6 @@
 cask "gpu-pipeline" do
-  version "0.3.3"
-  sha256 "f29d9266c95b6b5ff7c64c48484c70e3d4e84bf3c0251625e026b75e38e2a697"
+  version "0.4.0"
+  sha256 "72c03a1146ba7ef4163dddf1da31ea6d6fc8991601c2fbb251e0d0c0ec72a6a8"
 
   url "https://github.com/allengeer/gpupipeline/releases/download/v#{version}/GPU-Pipeline-macos-arm64.pkg"
   name "GPU Pipeline"

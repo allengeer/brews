@@ -46,22 +46,16 @@ This cask tracks the Studio development release. On a clean Mac, Homebrew instal
 
 ## Zshart
 
-**Release pending.** The cask is ready for the upstream `v0.1.0/zshart.zip` asset. The install command will work once that asset is public.
+Install the client for local GPUPipeline, on-device Apple Intelligence or local Ollama.
 
 ```sh
 brew trust --cask allengeer/brews/zshart
-brew install --cask allengeer/brews/zshart
+brew install --require-sha --cask allengeer/brews/zshart
 ```
 
-The cask installs only the client. It does not change your startup files, install a model or configure a service. With a compatible GPU Pipeline Python environment and a running V3 model, open a disposable shell and use your actual socket path.
+The installer offers to enable Zshart in new interactive Zsh sessions. Answer **y** to add a managed startup block. Otherwise run `zshart init` later. Open a new Terminal window and run `zshart-config status`. The client can run validated low-risk commands automatically and sends filtered history to a local model. Set `ZSHART_HISTORY_DEPTH=0` to disable history. No models are included.
 
-```zsh
-zsh -f
-export ZSHART_SOCKET="/absolute/path/to/pipeline.sock"
-source "$(brew --prefix)/share/zshart/zshart.zsh"
-```
-
-Exit the shell to disable it. Review suggested commands before running them.
+Use `zshart uninit` before uninstalling to remove automatic startup. See the [Zshart guide](https://github.com/allengeer/zshart#readme) for setup and approval controls.
 
 ## Upgrade or uninstall
 
@@ -78,7 +72,7 @@ To remove just HotModel, run `brew uninstall --cask allengeer/brews/hotmodel`. K
 
 Run `brew tap` and `brew list --cask` first. The previous standalone tap repositories are no longer available. If an old tap causes a 404 on update and you have no packages installed from it, use `brew untap` with the previous tap name below.
 
-Adding the shared tap does not transfer ownership of existing installations. For a Homebrew-managed copy, quit the app and back up settings. Fetch the replacement before uninstalling anything. If the fetch fails, keep the existing copy. Wait to migrate Zshart until its ZIP is published. Use `HOMEBREW_NO_AUTO_UPDATE=1` before individual migration commands if an old remote blocks automatic updates.
+Adding the shared tap does not transfer ownership of existing installations. For a Homebrew-managed copy, quit the app and back up settings. Fetch the replacement before uninstalling anything. If the fetch fails, keep the existing copy. Use `HOMEBREW_NO_AUTO_UPDATE=1` before individual migration commands if an old remote blocks automatic updates.
 
 For example, after adding the shared tap, migrate a Homebrew-managed HotModel copy with
 

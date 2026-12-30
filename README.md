@@ -76,7 +76,9 @@ To remove just HotModel, run `brew uninstall --cask allengeer/brews/hotmodel`. K
 
 ## Moving from separate taps
 
-Adding this tap does not transfer ownership of an existing installation. Check `brew list --cask --full-name` first. If you only tapped the old repo, untap it and use the commands above. For an installed cask, save your work, back up your settings and quit the app. Remove the old cask without `--zap`, untap the old source, then install the same tool from this tap.
+Run `brew tap` and `brew list --cask` first. The previous standalone tap repositories are no longer available. If an old tap causes a 404 on update and you have no packages installed from it, use `brew untap` with the previous tap name below.
+
+Adding the shared tap does not transfer ownership of existing installations. For a Homebrew-managed copy, quit the app and back up settings. Fetch the replacement before uninstalling anything. If the fetch fails, keep the existing copy. Wait to migrate Zshart until its ZIP is published. Use `HOMEBREW_NO_AUTO_UPDATE=1` before individual migration commands if an old remote blocks automatic updates.
 
 For example, after adding the shared tap, migrate a Homebrew-managed HotModel copy with
 

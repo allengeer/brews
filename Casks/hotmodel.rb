@@ -1,6 +1,6 @@
 cask "hotmodel" do
-  version "1.7.0"
-  sha256 "08460a0132c363934ae5db40007a9fcdf8f23abc9225891502580416f438530d"
+  version "1.8.0"
+  sha256 "8223c4ca6d872a78b4879ee834403b54c4d843fa1822965b923a3bed50a74607"
 
   url "https://github.com/allengeer/hotmodel/releases/download/v#{version}/HotModel.pkg"
   name "HotModel"

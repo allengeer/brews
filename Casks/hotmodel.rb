@@ -2,10 +2,10 @@ cask "hotmodel" do
   version "1.9.0"
   sha256 "08771fc410c39243eea2c204370c11fe1599e5ec35b2c87ee9a573631f872ae9"
 
-  url "https://github.com/allengeer/hotmodel/releases/download/v#{version}/HotModel.pkg"
+  url "https://github.com/cogforce/hotmodel/releases/download/v#{version}/HotModel.pkg"
   name "HotModel"
   desc "Manage local model downloads, updates and storage from the menu bar"
-  homepage "https://github.com/allengeer/hotmodel"
+  homepage "https://github.com/cogforce/hotmodel"
 
   depends_on arch: :arm64
   depends_on macos: :sonoma

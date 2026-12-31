@@ -2,10 +2,10 @@ cask "llmstudio" do
   version "0.5.2-dev"
   sha256 "e4d797f4a8f4f3142fe1d9b88a4fffd743a5b4bec30c2aa828cc81eeef201799"
 
-  url "https://github.com/allengeer/llmstudio/releases/download/v#{version}/LLM-Studio-#{version}-arm64.pkg"
+  url "https://github.com/cogforce/llmstudio/releases/download/v#{version}/LLM-Studio-#{version}-arm64.pkg"
   name "LLM Studio"
   desc "Chat, code and run agents with local language models"
-  homepage "https://github.com/allengeer/llmstudio"
+  homepage "https://github.com/cogforce/llmstudio"
 
   depends_on arch: :arm64
   depends_on macos: :sonoma
@@ -31,7 +31,7 @@ cask "llmstudio" do
   pipeline_managed = File.directory?("#{HOMEBREW_PREFIX}/Caskroom/gpu-pipeline/.metadata")
   if (managed || studio_markers.none? { |path| File.exist?(path) }) &&
      (pipeline_managed || pipeline_markers.none? { |path| File.exist?(path) })
-    depends_on cask: "allengeer/brews/gpu-pipeline"
+    depends_on cask: "cogforce/brews/gpu-pipeline"
   end
 
   preflight_steps do

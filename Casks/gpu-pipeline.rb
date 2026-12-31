@@ -2,10 +2,10 @@ cask "gpu-pipeline" do
   version "0.3.3"
   sha256 "f29d9266c95b6b5ff7c64c48484c70e3d4e84bf3c0251625e026b75e38e2a697"
 
-  url "https://github.com/allengeer/gpupipeline/releases/download/v#{version}/GPU-Pipeline-macos-arm64.pkg"
+  url "https://github.com/cogforce/gpupipeline/releases/download/v#{version}/GPU-Pipeline-macos-arm64.pkg"
   name "GPU Pipeline"
   desc "Local inference scheduler for Apple Silicon"
-  homepage "https://github.com/allengeer/gpupipeline"
+  homepage "https://github.com/cogforce/gpupipeline"
 
   depends_on arch: :arm64
   depends_on macos: :sonoma

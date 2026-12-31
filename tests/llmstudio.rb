@@ -36,7 +36,7 @@ class Fixture
   end
 end
 
-dep = "allengeer/brews/gpu-pipeline"
+dep = "cogforce/brews/gpu-pipeline"
 app = "/Applications/LLM Coding Studio.app"
 gpu = "/Applications/GPUPipelineDesktop.app"
 receipt = "/var/db/receipts/local.llm.codingstudio.installer.plist"

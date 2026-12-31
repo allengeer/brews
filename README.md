@@ -3,43 +3,43 @@
 One Homebrew tap for four Mac tools. Add it once, then install the tools you want.
 
 ```sh
-brew tap allengeer/brews https://github.com/allengeer/brews.git
+brew tap cogforce/brews https://github.com/cogforce/brews.git
 ```
 
 The full URL is required because the repository is named `brews`. Review the casks before trusting them. On versions of Homebrew without `brew trust`, skip that line.
 
 | Project | Cask | What it installs |
 | --- | --- | --- |
-| [HotModel](https://github.com/allengeer/hotmodel) | [hotmodel](Casks/hotmodel.rb) | Menu bar model manager and widget |
-| [GPU Pipeline](https://github.com/allengeer/gpupipeline) | [gpu-pipeline](Casks/gpu-pipeline.rb) | Shared local inference service and desktop app |
-| [LLM Studio](https://github.com/allengeer/llmstudio) | [llmstudio](Casks/llmstudio.rb) | Chat, coding and agent tools, plus GPU Pipeline when needed |
-| [Zshart](https://github.com/allengeer/zshart) | [zshart](Casks/zshart.rb) | Opt-in command recovery for interactive Zsh |
+| [HotModel](https://github.com/cogforce/hotmodel) | [hotmodel](Casks/hotmodel.rb) | Menu bar model manager and widget |
+| [GPU Pipeline](https://github.com/cogforce/gpupipeline) | [gpu-pipeline](Casks/gpu-pipeline.rb) | Shared local inference service and desktop app |
+| [LLM Studio](https://github.com/cogforce/llmstudio) | [llmstudio](Casks/llmstudio.rb) | Chat, coding and agent tools, plus GPU Pipeline when needed |
+| [Zshart](https://github.com/cogforce/zshart) | [zshart](Casks/zshart.rb) | Opt-in command recovery for interactive Zsh |
 
 The three desktop packages require Apple Silicon and macOS 14 or later. Install from a signed-in desktop session. If you already have a standalone installation, update it with the original installer. The casks check common app locations and package receipts to avoid replacing existing copies.
 
 ## HotModel
 
 ```sh
-brew trust --cask allengeer/brews/hotmodel
-brew install --cask allengeer/brews/hotmodel
+brew trust --cask cogforce/brews/hotmodel
+brew install --cask cogforce/brews/hotmodel
 ```
 
-Choose your model folder when setup opens. The [HotModel wiki](https://github.com/allengeer/hotmodel/wiki) covers grouping files and managing model revisions.
+Choose your model folder when setup opens. The [HotModel wiki](https://github.com/cogforce/hotmodel/wiki) covers grouping files and managing model revisions.
 
 ## GPU Pipeline
 
 ```sh
-brew trust --cask allengeer/brews/gpu-pipeline
-brew install --cask allengeer/brews/gpu-pipeline
+brew trust --cask cogforce/brews/gpu-pipeline
+brew install --cask cogforce/brews/gpu-pipeline
 ```
 
-[Configure models and inference engines](https://github.com/allengeer/gpupipeline#start-the-service) separately.
+[Configure models and inference engines](https://github.com/cogforce/gpupipeline#start-the-service) separately.
 
 ## LLM Studio
 
 ```sh
-brew trust --cask allengeer/brews/gpu-pipeline allengeer/brews/llmstudio
-brew install --cask allengeer/brews/llmstudio
+brew trust --cask cogforce/brews/gpu-pipeline cogforce/brews/llmstudio
+brew install --cask cogforce/brews/llmstudio
 ```
 
 This cask tracks the Studio development release. On a clean Mac, Homebrew installs GPU Pipeline first. If a standalone service is detected, Studio leaves it in place. Open **LLM Studio Setup** in Applications and select the existing service.
@@ -49,13 +49,13 @@ This cask tracks the Studio development release. On a clean Mac, Homebrew instal
 Install the client for local GPUPipeline, on-device Apple Intelligence or local Ollama.
 
 ```sh
-brew trust --cask allengeer/brews/zshart
-brew install --require-sha --cask allengeer/brews/zshart
+brew trust --cask cogforce/brews/zshart
+brew install --require-sha --cask cogforce/brews/zshart
 ```
 
 The installer offers to enable Zshart in new interactive Zsh sessions. Answer **y** to add a managed startup block. Otherwise run `zshart init` later. Open a new Terminal window and run `zshart-config status`. The client can run validated low-risk commands automatically and sends filtered history to a local model. Set `ZSHART_HISTORY_DEPTH=0` to disable history. No models are included.
 
-Use `zshart uninit` before uninstalling to remove automatic startup. See the [Zshart guide](https://github.com/allengeer/zshart#readme) for setup and approval controls.
+Use `zshart uninit` before uninstalling to remove automatic startup. See the [Zshart guide](https://github.com/cogforce/zshart#readme) for setup and approval controls.
 
 ## Upgrade or uninstall
 
@@ -63,10 +63,10 @@ Use the fully qualified cask name, particularly while an older tap is still pres
 
 ```sh
 brew update
-brew upgrade --cask allengeer/brews/hotmodel
+brew upgrade --cask cogforce/brews/hotmodel
 ```
 
-To remove just HotModel, run `brew uninstall --cask allengeer/brews/hotmodel`. Keep the shared tap while any of its casks are installed. If other apps rely on GPU Pipeline, mark it as explicitly installed with `brew tab --installed-on-request --cask gpu-pipeline` before removing Studio.
+To remove just HotModel, run `brew uninstall --cask cogforce/brews/hotmodel`. Keep the shared tap while any of its casks are installed. If other apps rely on GPU Pipeline, mark it as explicitly installed with `brew tab --installed-on-request --cask gpu-pipeline` before removing Studio.
 
 ## Moving from separate taps
 
@@ -77,11 +77,11 @@ Adding the shared tap does not transfer ownership of existing installations. For
 For example, after adding the shared tap, migrate a Homebrew-managed HotModel copy with
 
 ```sh
-brew trust --cask allengeer/brews/hotmodel
-brew fetch --cask allengeer/brews/hotmodel
+brew trust --cask cogforce/brews/hotmodel
+brew fetch --cask cogforce/brews/hotmodel
 brew uninstall --cask allengeer/hotmodel/hotmodel
 brew untap allengeer/hotmodel
-brew install --cask allengeer/brews/hotmodel
+brew install --cask cogforce/brews/hotmodel
 ```
 
 | Previous tap | Cask token |
@@ -95,7 +95,7 @@ If migrating both Studio and GPU Pipeline, remove Studio first with `HOMEBREW_NO
 
 ## Maintaining the tap
 
-Update the version and SHA-256 in the matching file under `Casks/` after publishing an upstream asset. Verify with `brew fetch --cask allengeer/brews/<token>` on the updated tap. Run these checks from a clone on macOS.
+Update the version and SHA-256 in the matching file under `Casks/` after publishing an upstream asset. Verify with `brew fetch --cask cogforce/brews/<token>` on the updated tap. Run these checks from a clone on macOS.
 
 ```sh
 ruby tests/hotmodel.rb
